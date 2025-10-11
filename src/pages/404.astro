@@ -146,10 +146,15 @@ import IconCross from "@/assets/icon_cross.svg";
 </style>
 
 <style is:global>
-  .Piano_close {
-    display: none !important;
+  .Piano_close.Piano_close {
+    display: none;
   }
 
+  @media (pointer: fine) {
+    .Piano_close {
+      display: none !important;
+    }
+  }
   @media (max-width: 600px) {
     #Piano_focus:checked + .Piano_container .Piano_close {
       position: fixed;
