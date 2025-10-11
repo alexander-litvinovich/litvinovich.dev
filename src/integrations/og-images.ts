@@ -1,5 +1,4 @@
-import type { AstroIntegration } from "astro";
-import type { IntegrationRouteData } from "astro";
+import type { AstroIntegration, HookParameters } from "astro";
 import fs from "fs";
 import sharp from "sharp";
 import { join, resolve } from "path";
@@ -9,16 +8,7 @@ interface OGImagesOptions {
   website: string;
 }
 
-interface AstroBuildProps {
-  dir: URL;
-  routes: IntegrationRouteData[];
-  pages: { pathname: string }[];
-  assets: Map<string, URL[]>;
-  logger: {
-    options: { dest: any; level: string };
-    label: string;
-  };
-}
+type AstroBuildDoneHookInput = HookParameters<"astro:build:done">;
 
 function extractTitleFromHtml(html: string): string {
   // Try to find title in <title> tag
@@ -45,10 +35,10 @@ function extractTitleFromHtml(html: string): string {
 }
 
 async function generateOGImages(
-  props: AstroBuildProps,
+  props: AstroBuildDoneHookInput,
   options: OGImagesOptions
 ) {
-  const { dir, routes } = props;
+  const { dir, pages } = props;
 
   try {
     const templatePath = resolve(process.cwd(), options.template);
@@ -74,8 +64,9 @@ async function generateOGImages(
     console.log("Template loaded successfully");
 
     // Process routes
-    for (const route of routes) {
-      const pathname = route.pathname || "";
+    for (const page of pages) {
+      const pathname = page.pathname || "";
+      const cleanPath = pathname.replace(/^\//, "").replace(/\/$/, "");
       let htmlFile: string;
 
       // Handle different page types
@@ -84,7 +75,7 @@ async function generateOGImages(
       } else if (pathname === "/404") {
         htmlFile = "404.html";
       } else {
-        htmlFile = `${pathname.replace(/^\//, "")}/index.html`;
+        htmlFile = cleanPath ? `${cleanPath}/index.html` : "index.html";
       }
 
       console.log(`\nProcessing page: ${pathname}`);
@@ -102,7 +93,7 @@ async function generateOGImages(
 
       const outputPath = join(
         outputDir,
-        `${pathname.replace(/^\//, "").replace(/\/$/, "") || "index"}.png`
+        `${cleanPath || "index"}.png`
       );
       console.log("Output path:", outputPath);
 
@@ -129,7 +120,7 @@ export default function ogImages(options: OGImagesOptions): AstroIntegration {
   return {
     name: "og-images",
     hooks: {
-      "astro:build:done": async (props: AstroBuildProps) => {
+      "astro:build:done": async (props: AstroBuildDoneHookInput) => {
         console.log("\n=== OG Images Integration: astro:build:done hook ===");
         await generateOGImages(props, options);
       },
