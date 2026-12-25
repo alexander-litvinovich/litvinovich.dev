@@ -15,7 +15,7 @@ import MicroButton from "@/components/MicroButton.astro";
 
 import IconArrowLeft from "@/assets/icon_arrow_left.svg";
 import socialSohranil from "@/assets/social_sohranil.png";
-import socialCic from "@/assets/social_cic.svg";
+import betterTomorrowIcon from "@/assets/project_icon_bt.png";
 import avatar from "@/assets/avatar.png";
 import imgCoin from "@/assets/img_coin.png";
 
@@ -31,10 +31,40 @@ const ACCOUNT_LINKS = [
     iconSrc: socialSohranil,
   },
   {
-    href: "https://www.youtube.com/@cuz_i_can_dev?utm_source=donate",
-    label: "Cuz I Can!",
+    href: "https://github.com/bettertomorrow-dev",
+    label: "Better Tomorrow",
+    networkLabel: "GitHub",
+    iconSrc: betterTomorrowIcon,
+  },
+  {
+    href: "https://github.com/alexander-litvinovich",
+    label: "Alexander Litvinovich",
+    networkLabel: "GitHub",
+    iconSrc: avatar,
+  },
+  {
+    href: "https://www.instagram.com/bettertomorrow.dev/",
+    label: "Better Tomorrow",
+    networkLabel: "Instagram",
+    iconSrc: betterTomorrowIcon,
+  },
+  {
+    href: "https://www.youtube.com/@BetterTomorrowDev",
+    label: "Better Tomorrow",
     networkLabel: "YouTube",
-    iconSrc: socialCic,
+    iconSrc: betterTomorrowIcon,
+  },
+  {
+    href: "https://www.tiktok.com/@bettertomorrow.dev",
+    label: "Better Tomorrow",
+    networkLabel: "TikTok",
+    iconSrc: betterTomorrowIcon,
+  },
+  {
+    href: "https://www.threads.com/@bettertomorrow.dev",
+    label: "Better Tomorrow",
+    networkLabel: "Threads",
+    iconSrc: betterTomorrowIcon,
   },
 ];
 
@@ -78,8 +108,10 @@ const DONATE_ACCS = [
     <MicroChatBubble imgSrc={avatar} />
 
     <p>
-      If my projects help you, I would appreciate your support — it allows me to
-      focus on developing new solutions.
+      If my projects help you, I'd appreciate your support. It helps me save
+      for an Apple Developer Program membership so I can offer signed,
+      notarized macOS builds anyone can install. Donations also help pay for
+      AI coding tools and materials for future video projects.
     </p>
 
     <MicroDonateAccs donateAccounts={DONATE_ACCS} />
@@ -87,7 +119,7 @@ const DONATE_ACCS = [
     <MicroAccLinks
       accountLinks={ACCOUNT_LINKS}
       header="No money?"
-      body="Subscribe to the channels, like posts and videos:"
+      body="Follow my work, star a project on GitHub, or like and share a video. It helps more than you might think."
     />
     <MicroButton
       intent="neutral"
