@@ -1,11 +1,8 @@
 ---
-import { Image } from "astro:assets";
-
 interface AccountLink {
   href: string;
   label: string;
-  networkLabel: string;
-  iconSrc: any;
+  subtitle: string;
 }
 
 const { accountLinks, header, body } = Astro.props as {
@@ -27,12 +24,9 @@ const { accountLinks, header, body } = Astro.props as {
       accountLinks.map((link, index) => (
         <>
           <a class="MicroAccLinks_link" href={link.href} target="_blank">
-            <div class="MicroAccLinks_image">
-              <Image src={link.iconSrc} alt="" />
-            </div>
             <div class="MicroAccLinks_col">
               <span class="MicroAccLinks_name">{link.label}</span>
-              <span class="MicroAccLinks_net">{link.networkLabel}</span>
+              <span class="MicroAccLinks_subtitle">{link.subtitle}</span>
             </div>
           </a>
           {index < accountLinks.length - 1 && (
@@ -103,12 +97,9 @@ const { accountLinks, header, body } = Astro.props as {
   }
 
   .MicroAccLinks_link {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 12px;
+    display: block;
     color: var(--color-white);
     text-decoration: none;
-    align-items: center;
   }
 
   .MicroAccLinks_col {
@@ -116,6 +107,7 @@ const { accountLinks, header, body } = Astro.props as {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    padding-right: 12px;
   }
 
   .MicroAccLinks_col::before {
@@ -129,25 +121,12 @@ const { accountLinks, header, body } = Astro.props as {
     border-color: var(--color-green) var(--color-green) transparent transparent;
   }
 
-  .MicroAccLinks_image {
-    width: 48px;
-    height: 48px;
-    overflow: hidden;
-    background-color: var(--color-paper);
-    border-radius: 50%;
-  }
-
-  .MicroAccLinks_image img {
-    width: 100%;
-    height: 100%;
-  }
-
   .MicroAccLinks_name {
     font-size: 24px;
     color: var(--color-green);
   }
 
-  .MicroAccLinks_net {
+  .MicroAccLinks_subtitle {
     font-family: "Georgia";
     font-size: 14px;
     font-weight: 400;
